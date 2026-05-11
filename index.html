@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+<title>SilverStore PRO</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+    --bg:#f4f7fb;
+    --card:#ffffff;
+    --primary:#111827;
+    --secondary:#6b7280;
+    --success:#10b981;
+    --danger:#ef4444;
+    --warning:#f59e0b;
+    --border:#e5e7eb;
+    --radius:24px;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Inter',sans-serif;
+    -webkit-tap-highlight-color:transparent;
+}
+
+body{
+    background:var(--bg);
+    color:var(--primary);
+    padding-bottom:110px;
+}
+
+/* HEADER */
+
+.header{
+    background:linear-gradient(135deg,#111827,#1f2937);
+    color:white;
+    padding:30px 22px;
+    border-bottom-left-radius:30px;
+    border-bottom-right-radius:30px;
+    position:sticky;
+    top:0;
+    z-index:100;
+}
+
+.header-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-size:1.5rem;
+    font-weight:700;
+}
+
+.logo span{
+    font-weight:300;
+    opacity:.7;
+}
+
+.low-badge{
+    background:rgba(255,255,255,.12);
+    padding:8px 14px;
+    border-radius:999px;
+    font-size:.72rem;
+    font-weight:700;
+}
+
+.header-stats{
+    margin-top:25px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:14px;
+}
+
+.hero-stat{
+    background:rgba(255,255,255,.08);
+    padding:18px;
+    border-radius:22px;
+}
+
+.hero-stat small{
+    opacity:.7;
+    text-transform:uppercase;
+    font-size:.65rem;
+}
+
+.hero-stat div{
+    margin-top:8px;
+    font-size:1.6rem;
+    font-weight:700;
+}
+
+/* TABS */
+
+.tab{
+    display:none;
+    padding:22px;
+    animation:fade .25s ease;
+}
+
+.tab.active{
+    display:block;
+}
+
+@keyframes fade{
+    from{
+        opacity:0;
+        transform:translateY(10px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* CARD */
+
+.card{
+    background:var(--card);
+    border-radius:var(--radius);
+    padding:18px;
+    margin-bottom:18px;
+    box-shadow:0 5px 20px rgba(0,0,0,.04);
+}
+
+/* PRODUCTOS */
+
+.product{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    padding:15px 0;
+    border-bottom:1px solid #f1f5f9;
+}
+
+.product:last-child{
+    border:none;
+}
+
+.product-name{
+    font-weight:600;
+}
+
+.product-meta{
+    color:var(--secondary);
+    font-size:.82rem;
+    margin-top:5px;
+}
+
+.stock-badge{
+    display:inline-block;
+    margin-top:8px;
+    padding:5px 10px;
+    border-radius:999px;
+    font-size:.7rem;
+    font-weight:700;
+}
+
+.stock-ok{
+    background:#ecfdf5;
+    color:var(--success);
+}
+
+.stock-low{
+    background:#fff7ed;
+    color:var(--warning);
+}
+
+.stock-out{
+    background:#fef2f2;
+    color:var(--danger);
+}
+
+/* BOTONES */
+
+button{
+    border:none;
+    cursor:pointer;
+}
+
+.btn{
+    width:100%;
+    padding:14px;
+    border-radius:16px;
+    font-weight:700;
+}
+
+.btn-primary{
+    background:var(--primary);
+    color:white;
+}
+
+.btn-sale{
+    background:#ecfdf5;
+    color:var(--success);
+    padding:11px 16px;
+    border-radius:14px;
+    font-size:.78rem;
+    font-weight:700;
+}
+
+.btn-delete{
+    background:#fef2f2;
+    color:var(--danger);
+    padding:9px 12px;
+    border-radius:12px;
+    font-size:.72rem;
+}
+
+.btn-whatsapp{
+    background:#25D366;
+    color:white;
+}
+
+/* INPUTS */
+
+input{
+    width:100%;
+    margin-top:6px;
+    border:none;
+    background:#f8fafc;
+    padding:15px;
+    border-radius:16px;
+    outline:none;
+}
+
+/* ADMIN */
+
+.admin-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:14px;
+    margin-bottom:18px;
+}
+
+.admin-box{
+    padding:20px;
+    border-radius:24px;
+    color:white;
+}
+
+.admin-dark{
+    background:linear-gradient(135deg,#111827,#374151);
+}
+
+.admin-green{
+    background:linear-gradient(135deg,#059669,#10b981);
+}
+
+.admin-box h2{
+    margin-top:10px;
+    font-size:1.7rem;
+}
+
+.inventory-item{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    padding:15px 0;
+    border-bottom:1px solid #f1f5f9;
+}
+
+.inventory-item:last-child{
+    border:none;
+}
+
+.stock-input{
+    width:65px;
+    text-align:center;
+    padding:10px;
+    margin:0;
+}
+
+/* VENTAS */
+
+.sale-item{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:12px 0;
+    border-bottom:1px solid #f1f5f9;
+}
+
+/* NAV */
+
+.nav{
+    position:fixed;
+    bottom:0;
+    left:0;
+    right:0;
+    background:white;
+    border-top:1px solid #e5e7eb;
+    display:flex;
+    justify-content:space-around;
+    padding:13px 0;
+}
+
+.nav-btn{
+    background:none;
+    color:#9ca3af;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:4px;
+    font-size:.7rem;
+    font-weight:700;
+}
+
+.nav-btn.active{
+    color:var(--primary);
+}
+
+.nav-btn svg{
+    width:24px;
+    height:24px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<div class="header">
+
+    <div class="header-top">
+
+        <div class="logo" id="store-name">
+            SilverStore <span>PRO</span>
+        </div>
+
+        <div class="low-badge" id="low-stock">
+            Inventario estable
+        </div>
+
+    </div>
+
+    <div class="header-stats">
+
+        <div class="hero-stat">
+            <small>Ingresos</small>
+            <div id="stat-income">$0</div>
+        </div>
+
+        <div class="hero-stat">
+            <small>Ventas</small>
+            <div id="stat-sales">0</div>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- HOME -->
+
+<section class="tab active" id="home">
+
+    <div class="card">
+
+        <h3 style="margin-bottom:15px;">Catálogo Disponible</h3>
+
+        <div id="catalog"></div>
+
+    </div>
+
+</section>
+
+<!-- STOCK -->
+
+<section class="tab" id="stock">
+
+    <div class="card">
+
+        <h3 style="margin-bottom:15px;">Agregar Producto</h3>
+
+        <div style="margin-bottom:14px">
+
+            <label>Nombre</label>
+
+            <input type="text" id="p-name" placeholder="Ej: Cadena Cubana">
+
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px">
+
+            <div>
+
+                <label>Precio</label>
+
+                <input type="number" id="p-price">
+
+            </div>
+
+            <div>
+
+                <label>Stock</label>
+
+                <input type="number" id="p-stock">
+
+            </div>
+
+        </div>
+
+        <button class="btn btn-primary" onclick="addProduct()">
+            Guardar Producto
+        </button>
+
+    </div>
+
+</section>
+
+<!-- ADMIN -->
+
+<section class="tab" id="admin">
+
+    <div class="admin-grid">
+
+        <div class="admin-box admin-dark">
+
+            <small>Ganancias Totales</small>
+
+            <h2 id="total-income">$0</h2>
+
+        </div>
+
+        <div class="admin-box admin-green">
+
+            <small>Productos</small>
+
+            <h2 id="total-products">0</h2>
+
+        </div>
+
+    </div>
+
+    <!-- CAMBIAR NOMBRE -->
+
+    <div class="card">
+
+        <h3 style="margin-bottom:15px;">Nombre del Negocio</h3>
+
+        <input type="text" id="business-name-input" placeholder="Ej: SilverStore">
+
+        <button class="btn btn-primary" style="margin-top:12px;" onclick="changeBusinessName()">
+            Cambiar Nombre
+        </button>
+
+    </div>
+
+    <!-- WHATSAPP -->
+
+    <div class="card">
+
+        <h3 style="margin-bottom:15px;">Compartir Catálogo</h3>
+
+        <label>Número de WhatsApp</label>
+
+        <input type="number" id="whatsapp-number" placeholder="5215512345678">
+
+        <button class="btn btn-whatsapp" style="margin-top:12px;" onclick="shareWhatsApp()">
+            📲 Enviar por WhatsApp
+        </button>
+
+    </div>
+
+    <!-- INVENTARIO -->
+
+    <div class="card">
+
+        <h3 style="margin-bottom:15px;">Gestión de Inventario</h3>
+
+        <div id="admin-list"></div>
+
+    </div>
+
+    <!-- VENTAS -->
+
+    <div class="card">
+
+        <h3 style="margin-bottom:15px;">Eliminar Ventas</h3>
+
+        <div id="sales-list"></div>
+
+    </div>
+
+</section>
+
+<!-- NAV -->
+
+<nav class="nav">
+
+<button class="nav-btn active" onclick="switchTab('home', this)">
+
+<svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+d="M3 3h18v18H3V3z"/>
+</svg>
+
+Ventas
+
+</button>
+
+<button class="nav-btn" onclick="switchTab('stock', this)">
+
+<svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+d="M12 4v16m8-8H4"/>
+</svg>
+
+Stock
+
+</button>
+
+<button class="nav-btn" onclick="switchTab('admin', this)">
+
+<svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+d="M12 8v4l3 3"/>
+</svg>
+
+Admin
+
+</button>
+
+</nav>
+
+<script>
+
+let inventory = JSON.parse(localStorage.getItem('silver_inventory')) || [];
+
+let sales = JSON.parse(localStorage.getItem('silver_sales')) || [];
+
+let businessName = localStorage.getItem('business_name') || 'SilverStore';
+
+/* CAMBIAR TAB */
+
+function switchTab(id, btn){
+
+    document.querySelectorAll('.tab').forEach(tab=>{
+        tab.classList.remove('active');
+    });
+
+    document.querySelectorAll('.nav-btn').forEach(button=>{
+        button.classList.remove('active');
+    });
+
+    document.getElementById(id).classList.add('active');
+
+    btn.classList.add('active');
+
+    render();
+}
+
+/* CAMBIAR NOMBRE */
+
+function changeBusinessName(){
+
+    const newName = document.getElementById('business-name-input').value.trim();
+
+    if(!newName){
+
+        alert("Ingresa un nombre");
+
+        return;
+    }
+
+    businessName = newName;
+
+    localStorage.setItem('business_name', businessName);
+
+    render();
+
+    alert("Nombre actualizado");
+}
+
+/* AGREGAR PRODUCTO */
+
+function addProduct(){
+
+    const name = document.getElementById('p-name').value.trim();
+
+    const price = parseFloat(document.getElementById('p-price').value);
+
+    const stock = parseInt(document.getElementById('p-stock').value);
+
+    if(!name || !price || !stock){
+
+        alert("Completa todos los campos");
+
+        return;
+    }
+
+    inventory.push({
+        name:name,
+        price:price,
+        stock:stock
+    });
+
+    document.getElementById('p-name').value = '';
+    document.getElementById('p-price').value = '';
+    document.getElementById('p-stock').value = '';
+
+    render();
+}
+
+/* VENDER */
+
+function makeSale(index){
+
+    if(inventory[index].stock <= 0){
+
+        return;
+    }
+
+    inventory[index].stock--;
+
+    sales.push({
+        name:inventory[index].name,
+        amount:inventory[index].price,
+        date:new Date().toLocaleString()
+    });
+
+    render();
+}
+
+/* ACTUALIZAR STOCK */
+
+function updateStock(index,value){
+
+    inventory[index].stock = parseInt(value);
+
+    render();
+}
+
+/* ELIMINAR PRODUCTO */
+
+function deleteProduct(index){
+
+    if(confirm("¿Eliminar producto?")){
+
+        inventory.splice(index,1);
+
+        render();
+    }
+}
+
+/* ELIMINAR VENTA */
+
+function deleteSale(index){
+
+    if(confirm("¿Eliminar venta?")){
+
+        sales.splice(index,1);
+
+        render();
+    }
+}
+
+/* WHATSAPP */
+
+function shareWhatsApp(){
+
+    const number = document.getElementById('whatsapp-number').value.trim();
+
+    if(!number){
+
+        alert("Ingresa un número");
+
+        return;
+    }
+
+    let message = `✨ *${businessName}* ✨%0A%0A`;
+
+    inventory.forEach(item=>{
+
+        message += "━━━━━━━━━━━━━━%0A";
+
+        message += `🛍️ *${item.name}*%0A`;
+
+        message += `💲 Precio: *$${item.price}*%0A`;
+
+        message += `📦 Stock: ${item.stock}%0A`;
+
+    });
+
+    message += "━━━━━━━━━━━━━━%0A";
+    message += `🔥 Gracias por comprar en ${businessName}`;
+
+    const url = `https://wa.me/${number}?text=${message}`;
+
+    window.open(url,'_blank');
+}
+
+/* RENDER */
+
+function render(){
+
+    localStorage.setItem('silver_inventory', JSON.stringify(inventory));
+
+    localStorage.setItem('silver_sales', JSON.stringify(sales));
+
+    document.getElementById('store-name').innerHTML =
+    `${businessName} <span style="font-weight:300;opacity:.7">PRO</span>`;
+
+    document.title = businessName;
+
+    /* CATALOGO */
+
+    const catalog = document.getElementById('catalog');
+
+    catalog.innerHTML = inventory.map((item,index)=>{
+
+        let badge = '';
+
+        if(item.stock <= 0){
+
+            badge = `<span class="stock-badge stock-out">SIN STOCK</span>`;
+
+        }else if(item.stock <= 3){
+
+            badge = `<span class="stock-badge stock-low">STOCK BAJO</span>`;
+
+        }else{
+
+            badge = `<span class="stock-badge stock-ok">DISPONIBLE</span>`;
+        }
+
+        return `
+
+        <div class="product">
+
+            <div>
+
+                <div class="product-name">
+                    ${item.name}
+                </div>
+
+                <div class="product-meta">
+                    $${item.price} • ${item.stock} piezas
+                </div>
+
+                ${badge}
+
+            </div>
+
+            <button
+            class="btn-sale"
+            onclick="makeSale(${index})"
+            ${item.stock <= 0 ? 'disabled style="opacity:.4"' : ''}>
+
+            VENDER
+
+            </button>
+
+        </div>
+
+        `;
+
+    }).join('');
+
+    /* ADMIN LIST */
+
+    const adminList = document.getElementById('admin-list');
+
+    adminList.innerHTML = inventory.map((item,index)=>`
+
+        <div class="inventory-item">
+
+            <div>
+
+                <div style="font-weight:600">
+                    ${item.name}
+                </div>
+
+                <div style="font-size:.8rem;color:var(--secondary)">
+                    $${item.price}
+                </div>
+
+            </div>
+
+            <div style="display:flex;align-items:center;gap:10px">
+
+                <input
+                class="stock-input"
+                type="number"
+                value="${item.stock}"
+                onchange="updateStock(${index}, this.value)">
+
+                <button
+                class="btn-delete"
+                onclick="deleteProduct(${index})">
+
+                Eliminar
+
+                </button>
+
+            </div>
+
+        </div>
+
+    `).join('');
+
+    /* SALES LIST */
+
+    const salesList = document.getElementById('sales-list');
+
+    salesList.innerHTML = sales.map((sale,index)=>`
+
+        <div class="sale-item">
+
+            <div>
+
+                <div style="font-weight:600">
+                    ${sale.name}
+                </div>
+
+                <div style="font-size:.8rem;color:var(--secondary)">
+                    $${sale.amount}
+                </div>
+
+            </div>
+
+            <button
+            class="btn-delete"
+            onclick="deleteSale(${index})">
+
+            Eliminar
+
+            </button>
+
+        </div>
+
+    `).join('');
+
+    /* ESTADISTICAS */
+
+    const income = sales.reduce((total,sale)=>{
+
+        return total + sale.amount;
+
+    },0);
+
+    const lowStock = inventory.filter(item=>{
+
+        return item.stock <= 3 && item.stock > 0;
+
+    }).length;
+
+    document.getElementById('stat-income').innerText =
+    `$${income.toLocaleString()}`;
+
+    document.getElementById('stat-sales').innerText =
+    sales.length;
+
+    document.getElementById('total-income').innerText =
+    `$${income.toLocaleString()}`;
+
+    document.getElementById('total-products').innerText =
+    inventory.length;
+
+    document.getElementById('low-stock').innerText =
+
+    lowStock > 0
+
+    ? `⚠ ${lowStock} STOCK BAJO`
+
+    : `Inventario estable`;
+}
+
+/* INICIAR */
+
+render();
+
+</script>
+
+</body>
+</html>
